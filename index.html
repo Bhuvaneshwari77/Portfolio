@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhuvaneshwari B | Software Developer</title>
+<meta name="description" content="Portfolio of Bhuvaneshwari B, a Computer Science graduate building full-stack applications with Java, Python, Spring Boot and Django.">
+<style>
+:root{
+  --bg:#ffffff;--surface:#f4f7ff;--text:#10213b;--muted:#51607a;--line:#e1e8f2;
+  --navy:#1e3a8a;--accent:#2563eb;--accent-soft:#e3ecff;--on-accent:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;font-weight:500}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:#000}
+.mono{width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--on-accent);
+  display:grid;place-items:center;font-size:14px;letter-spacing:.5px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:600;color:var(--muted)}
+nav ul a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{padding:80px 24px 64px 28px;border-left:5px solid var(--accent);margin-top:40px;
+  background:linear-gradient(90deg,#e8f0ff,#ffffff 70%);border-radius:0 16px 16px 0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-1.2px;margin-bottom:18px;color:var(--navy)}
+h1 span{color:var(--accent)}
+h1 .role{display:block;margin-top:10px;font-size:clamp(18px,3vw,26px);font-weight:700;letter-spacing:-.2px;line-height:1.35;color:var(--navy)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  padding:6px 14px;border-radius:99px;margin-bottom:20px}
+.lead{font-size:18px;font-weight:500;color:var(--muted);max-width:640px;margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 22px;border-radius:9px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:26px;color:var(--navy)}
+.stats small{color:var(--muted);font-size:13px;font-weight:600}
+
+/* Sections */
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.eyebrow + .sec-title{margin-top:0}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-title{font-size:32px;font-weight:800;letter-spacing:-.5px;color:#000;position:relative;
+  padding-bottom:14px;margin-bottom:30px}
+.sec-title::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:4px;border-radius:4px;background:var(--accent)}
+.about p{color:var(--muted);font-weight:500;max-width:760px;margin-bottom:14px;font-size:17px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:24px}
+.card h3{font-size:17px;margin-bottom:12px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:4px 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+
+/* Projects */
+.project{display:flex;flex-direction:column}
+.project .num{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.project ul{margin:12px 0 18px 18px;color:var(--muted);font-size:15px;font-weight:500}
+.project li{margin-bottom:6px}
+.project .chips{margin-top:auto}
+.project.wide{grid-column:1/-1}
+.project.wide{grid-column:1/-1}
+
+.tagline{font-size:15px;font-weight:600;color:var(--accent);margin:-4px 0 4px}
+details.more-info{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 16px}
+details.more-info summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--navy);font-size:15px}
+details.more-info[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details.more-info h4{font-size:14px;color:#000;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.8px}
+details.more-info p{font-size:15px;color:var(--muted);margin-bottom:6px}
+details.more-info ul{margin:0 0 6px 18px;font-size:15px;color:var(--muted)}
+details.more-info li{margin-bottom:4px}
+details.more-info li b{color:var(--navy)}
+details.more-info .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
+
+.shot{margin:4px 0 18px}
+.shot{margin:4px 0 18px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(30,58,138,.10)}
+.shot figcaption{font-size:13px;font-weight:600;color:var(--muted);margin-top:8px}
+.project .btns{margin-top:18px}
+.more{margin-top:22px;color:var(--muted);font-size:15px;font-weight:500}
+.more a{color:var(--accent);font-weight:700}
+
+/* Timeline */
+.item{padding-left:22px;border-left:2px solid var(--line);margin-bottom:26px;position:relative}
+.item::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.item h3{font-size:17px;color:var(--navy)}
+.item .meta{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.item ul{margin-left:18px;color:var(--muted);font-size:15px;font-weight:500}
+.list{list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px;font-weight:500}
+.list li:last-child{border:0}
+.list b{color:var(--navy);font-weight:700}
+
+/* Contact */
+.contact{text-align:center;background:#eaf1ff;border:1px solid #cddcfb;border-radius:18px;padding:56px 24px;margin:64px 0 40px}
+.contact .sec-title{display:inline-block}
+.contact .sec-title::after{left:50%;transform:translateX(-50%)}
+.contact p{max-width:560px;margin:0 auto 26px;color:var(--muted);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+footer {
+    background: #1e3a8a;
+    color: #ffffff;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@media(max-width:640px){
+  nav {
+    height:auto;
+    padding:12px 0;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  nav ul {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:13px;
+  }
+
+  .hero {
+    padding:48px 18px 40px;
+  }
+
+  .sec-title {
+    font-size:27px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><span class="mono">BB</span> Bhuvaneshwari B</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Hi, I'm <span>Bhuvaneshwari</span>.<span class="role">Entry-Level Software Developer | Java | Python | Full-Stack Development</span></h1>
+    <span class="tag">Open to internships and entry-level software developer roles</span>
+    <p class="lead">I'm a Computer Science and Engineering graduate (Honours) in 2026, skilled in Java, Python and SQL, who enjoys turning real-world problems into clean, working software.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:bhuvaneshwari2975@gmail.com">Email Me</a>
+      <a class="btn primary" href="Bhuvaneshwari_B_Resume.pdf" download>Download Resume</a>
+    </div>
+    <div class="stats">
+      <div><b>9.08</b><small>CGPA, B.E. CSE (Honours)</small></div>
+      <div><b>3</b><small>Software &amp; AI Projects</small></div>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <h2 class="sec-title">ABOUT ME</h2>
+    <p>A 2026 Computer Science and Engineering graduate passionate about building practical software applications using Java, Python, and backend technologies.</p>
+    <p>Beyond coding, I enjoy leading teams. I coordinated a national-level technical symposium and served as a student representative, which sharpened my communication, planning and leadership skills.</p>
+    <p>I am seeking a Junior Software Engineer (Java / Python / Full-Stack) role where I can contribute to backend APIs, web applications, and applied AI tools.</p>
+  </section>
+
+  <section id="skills">
+    <h2 class="sec-title">SKILLS</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span></div></div>
+      <div class="card"><h3>Frameworks</h3><div class="chips"><span class="chip">Spring Boot (Basics)</span><span class="chip">Django (Basics)</span><span class="chip">JPA / Hibernate</span></div></div>
+      <div class="card"><h3>Web</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">REST APIs</span></div></div>
+      <div class="card"><h3>Database &amp; Tools</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Postman</span><span class="chip">GitHub</span><span class="chip">Render (Deployment)</span></div></div>
+      <div class="card"><h3>Core Concepts</h3><div class="chips"><span class="chip">OOP</span><span class="chip">Data Structures &amp; Algorithms</span><span class="chip">Generative AI (Basics)</span></div></div>
+      <div class="card"><h3>Soft Skills</h3><div class="chips"><span class="chip">Communication</span><span class="chip">Leadership</span><span class="chip">Teamwork</span><span class="chip">Event Coordination</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sec-title">PROJECTS</h2>
+    <div class="grid g2">
+
+      <article class="card project wide">
+  <span class="num">01</span>
+  <h3>Smart Fair Price Shop Management System</h3>
+  <p class="tagline">A web application that connects ration shops and cardholders through stock availability, shop status and monthly ration entitlement tracking.</p>
+  <ul>
+    <li>Full-stack ration shop management platform with separate admin and customer modules, backed by an 11-table MySQL database.</li>
+    <li>Transactional ration distribution with monthly entitlement validation and stock locking to prevent excess distribution; REST APIs tested using Postman.</li>
+    <li>Containerized the application using Docker and deployed it on Render with a cloud-hosted MySQL database.</li>
+  </ul>
+  <figure class="shot"><img src="images/ration-shop.png" alt="Smart Fair Price Shop home page with ration shop search" loading="lazy"><figcaption>Output: Home Dashboard</figcaption></figure>
+  <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot 3.2</span><span class="chip">MySQL</span><span class="chip">JPA/Hibernate</span><span class="chip">REST API</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">Postman</span><span class="chip">Render</span><span class="chip">Git</span><span class="chip">GitHub</span></div>
+
+  <details class="more-info">
+    <summary>View full project details</summary>
+  
+    <h4>Problem Statement</h4>
+    <p>Cardholders often visit ration shops without knowing whether the shop is open, whether the required items are available or how much ration they can receive. Manual distribution can also lead to duplicate or excess distribution.</p>
+    <h4>Solution</h4>
+    <ul>
+      <li>Customers get shop status, stock availability and monthly entitlement details.</li>
+      <li>Administrators get centralized management of shops, customers, stock and distribution.</li>
+      <li>Automated validation prevents duplicate and excess ration distribution.</li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h4>Admin Module</h4>
+        <ul>
+          <li>Admin login</li>
+          <li>Manage ration items and stock</li>
+          <li>Manage shops and shop status</li>
+          <li>Manage customers and ration cards</li>
+          <li>View and manage distribution records</li>
+          <li>Filter shops by district</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Module</h4>
+        <ul>
+          <li>Registration and login</li>
+          <li>Search shops by district, taluk and area</li>
+          <li>View ration card details</li>
+          <li>Track monthly entitlement (Entitled, Received, Remaining)</li>
+          <li>Check stock availability and shop status</li>
+          <li>View distribution history</li>
+        </ul>
+      </div>
+    </div>
+    <h4>Technical Highlights</h4>
+    <ul>
+      <li><b>Layered Architecture:</b> controller, service and repository layers.</li>
+      <li><b>REST APIs:</b> endpoints for admin and customer operations.</li>
+      <li><b>Entitlement Validation:</b> calculates remaining monthly entitlement and prevents excess distribution.</li>
+      <li><b>Database:</b> MySQL with 11 relational tables.</li>
+      <li><b>Security:</b> password hashing and separate admin/customer access.</li>
+      <li><b>Transactions:</b> database transactions keep stock consistent during distribution.</li>
+      <li><b>Location Filtering:</b> cascading district, taluk and area dropdowns.</li>
+    </ul>
+    
+  </details>
+
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/Bhuvaneshwari77/smart-fair-price-shop" target="_blank" rel="noopener">GitHub Repository</a>
+    <a class="btn" href="https://smart-fair-price-shop.onrender.com/" target="_blank" rel="noopener">Live Demo</a>
+  </div>
+</article>
+
+      <article class="card project wide">
+  <span class="num">02</span>
+  <h3>CareChime: Medicine Reminder System</h3>
+  <p class="tagline">A Java desktop application that helps users schedule medicine reminders with automatic alarms and recurring medication schedules.</p>
+  <ul>
+    <li>Java Swing desktop app to add, update, and delete medicine reminders.</li>
+    <li>MySQL via JDBC; a background timer checks reminders every 3 seconds and triggers a pop-up with a looping alarm and Stop button.</li>
+    <li>Multi-day scheduling with date and 12-hour time validation.</li>
+  </ul>
+  <figure class="shot"><img src="images/carechime.png" alt="CareChime medicine reminder desktop application" loading="lazy"><figcaption>Output: Dashboard</figcaption></figure>
+  <div class="chips"><span class="chip">Java</span><span class="chip">Java Swing</span><span class="chip">JDBC</span><span class="chip">MySQL</span><span class="chip">Java Timer</span><span class="chip">Java Sound API</span></div>
+
+  <details class="more-info">
+    <summary>View full project details</summary>
+    <h4>Problem Statement</h4>
+    <p>People who take medicines regularly may forget their scheduled medication times, especially when managing multiple medicines or recurring schedules.</p>
+    <h4>Solution</h4>
+    <ul>
+      <li>Provides a simple desktop application to schedule medicine reminders.</li>
+      <li>Stores medicine details and reminder schedules in a MySQL database.</li>
+      <li>Plays an alarm and displays a notification when the scheduled time arrives.</li>
+    </ul>
+    <h4>Key Features</h4>
+    <ul>
+      <li>Add medicine name, start date and reminder time.</li>
+      <li>Schedule recurring reminders for multiple days.</li>
+      <li>Update existing medicine reminders.</li>
+      <li>Delete unwanted reminders.</li>
+      <li>View saved reminders in a table.</li>
+      <li>Automatically check scheduled date and time.</li>
+      <li>Play continuous alarm sound with a Stop Alarm button.</li>
+      <li>Load previously saved reminders from MySQL when the application starts.</li>
+    </ul>
+    <h4>Technical Highlights</h4>
+    <ul>
+      <li><b>GUI Development:</b> built the desktop interface using Java Swing.</li>
+      <li><b>Database Connectivity:</b> connected Java with MySQL using JDBC.</li>
+      <li><b>CRUD Operations:</b> adding, updating, deleting and retrieving medicine reminders.</li>
+      <li><b>Scheduling:</b> used Java Timer and TimerTask to check scheduled reminders.</li>
+      <li><b>Audio Notification:</b> used Java Sound API to play and stop alarm sounds.</li>
+      <li><b>Input Validation:</b> validated medicine name, date, repeat days and reminder time.</li>
+    </ul>
+  </details>
+
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/Bhuvaneshwari77/Medicine_Reminder" target="_blank" rel="noopener">GitHub Repository</a>
+  </div>
+</article>
+
+      <article class="card project wide">
+  <span class="num">03</span>
+  <h3>Multilingual Conference Audio Transcription, Speaker Diarization and Translation System</h3>
+  <p class="tagline">An AI-powered audio processing application that transcribes conference recordings, identifies speakers, translates conversations and generates translated audio.</p>
+  <ul>
+    <li>Streamlit application built with Python, Whisper, and Pyannote.audio.</li>
+    <li>Speech transcription, speaker diarization, and multilingual audio translation (Hindi, Tamil, English).</li>
+    <li>Generates concise summaries from audio.</li>
+  </ul>
+  <figure class="shot"><img src="images/multilingual.png" alt="Multilingual conference audio transcription and translation Streamlit app" loading="lazy"><figcaption>Output: Audio Upload and Translation Interface</figcaption></figure>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Whisper</span><span class="chip">Pyannote.audio</span><span class="chip">Transformers</span></div>
+
+  <details class="more-info">
+    <summary>View full project details</summary>
+    <h4>Problem Statement</h4>
+    <p>Conference recordings involving multiple speakers and different languages can be difficult to understand, transcribe and translate manually. Identifying individual speakers and understanding the sentiment of conversations also requires additional effort.</p>
+    <h4>Solution</h4>
+    <ul>
+      <li>Allows users to upload audio recordings in WAV, MP3 and M4A formats.</li>
+      <li>Converts speech into text using AI-based speech recognition.</li>
+      <li>Identifies different speakers through speaker diarization.</li>
+      <li>Translates transcribed content into a selected target language.</li>
+    </ul>
+    <h4>Key Features</h4>
+    <ul>
+      <li>Audio file upload and processing.</li>
+      <li>Source and target language selection.</li>
+      <li>Speech-to-text transcription.</li>
+      <li>Speaker identification and diarization.</li>
+      <li>Original and translated text display.</li>
+      <li>Text-to-speech audio generation.</li>
+      <li>Hugging Face token integration for speaker diarization.</li>
+    </ul>
+    <h4>Technical Highlights</h4>
+    <ul>
+      <li><b>Speech Recognition:</b> WhisperX and Faster-Whisper for audio transcription.</li>
+      <li><b>Speaker Diarization:</b> Pyannote.audio to identify different speakers.</li>
+      
+      <li><b>Text-to-Speech:</b> Google Text-to-Speech (gTTS) to generate translated audio.</li>
+      <li><b>Audio Processing:</b> Librosa, Pydub and FFmpeg.</li>
+      <li><b>Frontend:</b> interactive interface built with Streamlit.</li>
+    </ul>
+    <h4>Supported Languages</h4>
+    <p>English | Tamil | Hindi</p>
+  </details>
+</article>
+
+    </div>
+    <p class="more">More code on <a href="https://github.com/Bhuvaneshwari77" target="_blank" rel="noopener">GitHub →</a></p>
+  </section>
+
+  <section id="experience">
+    <h2 class="sec-title">EXPERIENCE &amp; EDUCATION</h2>
+
+    <div class="item">
+      <h3>Full Stack Development Intern, MSME</h3>
+      <div class="meta">July 2025 – August 2025</div>
+      <ul>
+        <li>Built responsive pages with HTML, CSS and Bootstrap.</li>
+        <li>Developed backend features in Python (Django) following the MVT architecture.</li>
+        <li>Integrated SQLite for CRUD operations; tested and debugged features to improve reliability.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Java Programming Intern, CodSoft</h3>
+      <div class="meta">Online Internship</div>
+      <ul>
+        <li>Completed hands-on Java programming tasks, including developing an ATM Interface, Guess the Integer game, and Student Grade System, strengthening core Java and Object-Oriented Programming skills.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>B.E. Computer Science and Engineering (Honours)</h3>
+      <div class="meta">Kings College of Engineering · 2022 – 2026 · CGPA 9.08</div>
+    </div>
+    <div class="item">
+      <h3>HSC · SSLC</h3>
+      <div class="meta">E.D. Thomas Memorial Hr. Sec. School · 82% (2022) · 87% (2020)</div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2 class="sec-title">ACHIEVEMENTS &amp; CERTIFICATIONS</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Achievements &amp; Leadership</h3>
+        <ul class="list">
+          <li><b>Semester Topper</b> in the 2nd and 5th semesters; 100% Attendance Award</li>
+          <li><b>Student Coordinator,</b> National-Level Technical Symposium</li>
+          <li><b>Student Representative,</b> 8th Semester</li>
+          <li><b>ISTE</b> Member, ; <b>NSS</b>Volunteer</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Certifications</h3>
+        <ul class="list">
+          <li>Python Fundamentals, <b>Infosys Springboard</b></li>
+          <li>Claude 101 and Claude Code 101, <b>Anthropic Academy</b></li>
+          <li>Full Stack Development Training, <b>ICT Academy</b></li>
+          <li>Data Analytics and Visualization, <b>Accenture Forage</b></li>
+          <li>Generative AI Program, <b>Naan Mudhalvan</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="sec-title">CONTACT</h2>
+    <p>I am open to remote and on-site opportunities for entry-level software developer roles, where I can contribute, learn, and grow.</p>
+    <a class="btn primary" href="mailto:bhuvaneshwari2975@gmail.com">Email Me</a>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/Bhuvaneshwari77" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/bhuvaneshwari-b-00a328297" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>© 2026 Bhuvaneshwari B · Thanjavur, Tamil Nadu</footer>
+
+</body>
+</html>
